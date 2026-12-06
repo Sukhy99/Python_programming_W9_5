@@ -1,58 +1,53 @@
 ########################################################
-# Task A9_T7
+# Task A9_T5
 # Developer Sukhy Sukhy
 # Date 2026-12-06
 ########################################################
 
-import sys
-import os
+MINIMUM_RGB_VALUE = 0
+MAXIMUM_RGB_VALUE = 255
 
-def showHelp() -> None:
-    print("[USAGE] python A9_T7.py src_file dst_file")
-    return None
+COLORS = ["red", "green", "blue"]
 
-def copyFile(PSrcFile: str, PDstFile: str) -> None:
-    print('Copying file "{}" to "{}".'.format(PSrcFile, PDstFile))
-    Proceed = False
-    if os.path.exists(PDstFile):
-        print('Destination file "{}" already exists.'.format(PDstFile))
-        Answer = input("Do you want to overwrite it? (y/n): ")
-        if Answer == "y":
-            Proceed = True
-    else:
-        Proceed = True
-
-    if Proceed:
-        try:
-            SrcFile = open(PSrcFile, "r")
-            Content = SrcFile.read()
-            SrcFile.close()
-
-            DstFile = open(PDstFile, "w")
-            DstFile.write(Content)
-            DstFile.close()
-        except Exception:
-            print('Couldn\'t copy "{}" to "{}".'.format(PSrcFile, PDstFile))
-            print("Exiting program.")
-            sys.exit(-1)
-    return None
+def print_error_message():
+    print("Couldn't perform the designed task due to the invalid input values.")
 
 
-def main() -> None:
+def ask_value():   
+    try:
+        RGB_VALUE = []
+        for i in range(len(COLORS)):
+            text = input(f"Insert {COLORS[i]}: ")
+            try:
+                rgb = int(text)
+            except ValueError:
+                print(f"\"{text}\" is non-numeric value.")
+                raise ValueError
+            RGB_VALUE.append(rgb)
+            if rgb < MINIMUM_RGB_VALUE or rgb > MAXIMUM_RGB_VALUE:
+                print(f"Value \"{rgb}\" is out of the range 0-255.") 
+                raise ValueError
+        return RGB_VALUE          
+    except ValueError:
+        print_error_message()
+
+def show_rgb_details(Value):
+    print("RGB Details:")
+    i = 0
+    for value in Value:
+        print(f"- {COLORS[i].capitalize()} {value}")
+        i+=1
+    print(f"- Hex #{Value[0]:02x}{Value[1]:02x}{Value[2]:02x}")
+    print(f"- R-byte(base-2): {Value[0]:08b}")
+    print(f"- G-byte(base-2): {Value[1]:08b}")
+    print(f"- B-byte(base-2): {Value[2]:08b}")
+
+def main():
     print("Program starting.")
-
-    if len(sys.argv) == 3:
-        SrcFile = sys.argv[1]
-        DstFile = sys.argv[2]
-        print('Source file "{}"'.format(SrcFile))
-        print('Destination file "{}"'.format(DstFile))
-        copyFile(SrcFile, DstFile)
-    else:
-        print("Invalid amount of arguments.")
-        showHelp()
-
+    RGB_VALUE = ask_value()
+    if RGB_VALUE is not None:
+        show_rgb_details(RGB_VALUE)
     print("Program ending.")
-    return None
 
-
-main()
+if __name__ == "__main__":
+    main()
